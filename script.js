@@ -2,7 +2,7 @@
 // CONFIGURAÇÃO DO ADMINISTRADOR
 // Altere a senha abaixo para a sua senha desejada
 // ==========================================
-const ADMIN_PASSWORD = "admin123";
+const ADMIN_PASSWORD = "superidol";
 
 // Elementos da interface
 const loginSection = document.getElementById("login-section");
@@ -203,7 +203,7 @@ function renderResults(drawMap) {
 
     Object.values(drawMap).forEach((item) => {
         const link = `${baseUrl}#${item.token}`;
-        const copyText = `Olá, ${item.de}! Acesse o link abaixo e use a senha *${item.senha}* para ver quem você tirou no sorteio:\n${link}`;
+        const copyText = `${item.de}!! Entra no link com a senha *${item.senha}* para ver quem vc tiro no sorteio :D\n${link}`;
 
         const div = document.createElement("div");
         div.className = "result-item";
