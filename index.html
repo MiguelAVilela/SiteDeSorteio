@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteio Secreto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎁 Sorteio Secreto</h1>
+
+        <!-- SEÇÃO 1: TELA INICIAL (LOGIN) -->
+        <section id="login-section" class="card">
+            <p class="subtitle">Insira a senha de administrador ou o código que você recebeu.</p>
+            <input type="password" id="login-password" placeholder="Digite sua senha ou código..." autocomplete="off">
+            <button id="btn-login" class="btn-primary">Entrar</button>
+            <p id="login-error" class="error-msg"></p>
+        </section>
+
+        <!-- SEÇÃO 2: PAINEL DO ADMINISTRADOR -->
+        <section id="admin-section" class="card hidden">
+            <div class="header-row">
+                <h2>Painel do Administrador</h2>
+                <button id="btn-logout-admin" class="btn-secondary btn-small">Sair</button>
+            </div>
+            
+            <p class="subtitle">Adicione os nomes (um por linha ou separados por vírgula):</p>
+            <textarea id="participants-input" rows="5" placeholder="Ex:&#10;Maria&#10;João&#10;Ana&#10;Pedro"></textarea>
+            
+            <button id="btn-draw" class="btn-primary">Realizar Sorteio</button>
+            <p id="admin-error" class="error-msg"></p>
+
+            <!-- RESULTADO DO SORTEIO PARA O ADMIN -->
+            <div id="draw-results" class="hidden">
+                <hr>
+                <h3>Senhas e Links Gerados</h3>
+                <p class="info-text">
+                    Como o GitHub Pages não tem servidor, envie o <strong>Link + Senha</strong> abaixo para cada participante. Eles não precisarão de internet para descobrir o resto!
+                </p>
+                <div id="results-list" class="results-list"></div>
+                <button id="btn-reset" class="btn-secondary">Fazer Novo Sorteio</button>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: RESULTADO DO PARTICIPANTE -->
+        <section id="result-section" class="card hidden">
+            <h2>Seu Resultado</h2>
+            <p class="subtitle" id="greeting-text"></p>
+            <div class="reveal-box">
+                <span>Você tirou:</span>
+                <strong id="drawn-name">---</strong>
+            </div>
+            <button id="btn-logout-user" class="btn-secondary">Voltar</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
